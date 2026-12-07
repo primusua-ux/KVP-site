@@ -1,0 +1,56 @@
+# Автоматична публікація сайту на GitHub Pages.
+# Запускається при кожному оновленні гілки main (а також вручну з вкладки Actions).
+# У налаштуваннях репозиторію: Settings -> Pages -> Source: GitHub Actions.
+
+name: Публікація сайту на GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Одночасно виконується лише одна публікація; нова не перериває ту, що вже йде.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати файли репозиторію
+        uses: actions/checkout@v4
+
+      - name: Налаштувати GitHub Pages
+        uses: actions/configure-pages@v5
+
+      # Публікуємо лише файли сайту. CLAUDE.md, README.md та службова папка .github
+      # на сайт не потрапляють.
+      - name: Зібрати файли сайту в папку _site
+        run: |
+          mkdir _site
+          cp ./*.html _site/
+          cp -r assets _site/
+          cp .nojekyll _site/
+          if [ -f CNAME ]; then cp CNAME _site/; fi
+
+      - name: Завантажити файли сайту
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Опублікувати на GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
