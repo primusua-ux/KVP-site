@@ -754,6 +754,23 @@ code {
   border: 0;
 }
 
+/* Завершальний блок довідника: перехід на сторінку вступу */
+.dovidnyk-cta {
+  text-align: center;
+  border-color: var(--color-border-hover);
+  background: linear-gradient(135deg, rgba(197, 160, 40, 0.08) 0%, var(--color-bg-card) 100%);
+  padding: 28px 20px;
+}
+
+.section.dovidnyk-cta > h2::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dovidnyk-cta p {
+  margin-bottom: 16px;
+}
+
 .dovidnyk-program {
   font-size: 14px;
   color: var(--color-gold-light);
