@@ -36,6 +36,7 @@ jobs:
           mkdir _site
           cp ./*.html _site/
           cp -r assets _site/
+          cp -r vstup _site/
           cp .nojekyll _site/
           if [ -f CNAME ]; then cp CNAME _site/; fi
 
