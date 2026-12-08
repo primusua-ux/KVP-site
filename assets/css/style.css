@@ -739,6 +739,605 @@ code {
   color: var(--color-gold);
 }
 
+/* ===== Довідник вступника (vstup/dovidnyk.html) ===== */
+
+/* Текст лише для екранних читалок */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dovidnyk-program {
+  font-size: 14px;
+  color: var(--color-gold-light);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.dovidnyk-alert {
+  color: var(--color-gold-light);
+}
+
+/* Плитки ключових фактів: на телефоні по дві, на комп'ютері п'ять у ряд */
+.facts-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.fact-tile {
+  padding: 16px;
+  text-align: center;
+}
+
+.facts-grid .fact-tile:last-child {
+  grid-column: 1 / -1;
+}
+
+.fact-value {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-gold);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fact-label {
+  display: block;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
+/* Підпис "Очно в інституті" - оливковим, щоб відрізнявся від дистанційних етапів */
+.meta-olive {
+  color: var(--color-olive-accent);
+}
+
+.tile ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.tile li::marker {
+  color: var(--color-gold);
+}
+
+/* Часті питання і перелік документів: на комп'ютері поруч */
+.dovidnyk-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: start;
+}
+
+.faq-search {
+  margin-bottom: 16px;
+}
+
+.faq-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  font: inherit;
+  color: var(--color-text-bright);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-hover);
+  border-radius: 30px;
+}
+
+.faq-search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.faq-search input:focus-visible {
+  border-color: var(--color-gold);
+}
+
+.faq-item {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  margin-bottom: 12px;
+  transition: var(--transition-smooth);
+}
+
+.faq-item:hover,
+.faq-item.is-open {
+  background: var(--color-bg-card-hover);
+  border-color: var(--color-border-hover);
+}
+
+/* "Повний алгоритм дій" виділено оливковою смугою */
+.faq-item-accent {
+  border-left: 3px solid var(--color-olive-accent);
+}
+
+.faq-q {
+  margin: 0;
+  font-size: 16px;
+}
+
+.faq-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 16px 48px 16px 16px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--color-text-bright);
+  background: none;
+  border: 0;
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+}
+
+/* Стрілка, що повертається при розкритті */
+.faq-btn::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -7px;
+  border-right: 2px solid var(--color-gold);
+  border-bottom: 2px solid var(--color-gold);
+  transform: rotate(45deg);
+  transition: var(--transition-smooth);
+}
+
+.faq-btn[aria-expanded="true"]::after {
+  margin-top: -2px;
+  transform: rotate(-135deg);
+}
+
+.faq-btn:hover {
+  color: var(--color-gold-light);
+}
+
+.faq-a {
+  padding: 0 16px 16px;
+}
+
+.faq-a > :last-child {
+  margin-bottom: 0;
+}
+
+.faq-a strong {
+  color: var(--color-gold-light);
+}
+
+.faq-a ol,
+.faq-a ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.faq-a li {
+  margin-bottom: 8px;
+}
+
+.faq-a li::marker {
+  color: var(--color-gold);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+.faq-vos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.faq-vos-table th,
+.faq-vos-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq-vos-table th {
+  color: var(--color-gold);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Знайдений текст під час пошуку */
+mark.faq-mark {
+  background: rgba(197, 160, 40, 0.35);
+  color: var(--color-text-bright);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.faq-empty {
+  text-align: center;
+  padding: 24px 0;
+}
+
+/* Перелік документів */
+.checklist-items {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.section .checklist-items li {
+  margin-bottom: 4px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.5;
+  transition: var(--transition-smooth);
+}
+
+.checklist-item:hover {
+  background: rgba(82, 107, 74, 0.15);
+}
+
+.checklist-item input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--color-gold);
+  cursor: pointer;
+}
+
+.checklist-item input:checked + span {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.print-only {
+  display: none;
+}
+
+/* Кнопка "Повернутись вгору" */
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-hover);
+  background: rgba(22, 26, 24, 0.92);
+  color: var(--color-gold);
+  box-shadow: var(--shadow-premium);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-light);
+}
+
+/* Коли є чат, кнопка "вгору" стоїть над кнопкою чату */
+.has-chat .back-to-top {
+  bottom: 76px;
+}
+
+/* Чат-помічник: кнопка в правому нижньому куті і панель над нею */
+.chat-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 95;
+}
+
+.chat-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 76px;
+  z-index: 96;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 32px));
+  height: min(520px, calc(100vh - 110px));
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-premium);
+  overflow: hidden;
+}
+
+.chat-panel[hidden] {
+  display: none;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(135deg, var(--color-olive-dark) 0%, var(--color-olive-medium) 100%);
+}
+
+.chat-title {
+  margin: 0;
+  font-size: 16px;
+  color: var(--color-gold-light);
+}
+
+.chat-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--color-gold-light);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.chat-icon-btn:hover {
+  border-color: var(--color-border-hover);
+  background: rgba(197, 160, 40, 0.1);
+}
+
+.chat-icon-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.chat-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.chat-msg {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: var(--border-radius-lg);
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chat-msg-bot {
+  align-self: flex-start;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-msg-user {
+  align-self: flex-end;
+  background: var(--color-olive-medium);
+  color: var(--color-text-bright);
+  border-bottom-right-radius: 4px;
+}
+
+.chat-msg strong {
+  color: var(--color-gold-light);
+}
+
+.chat-msg-error {
+  border: 1px dashed var(--color-gold);
+}
+
+.chat-typing {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 5px;
+  padding: 14px;
+  border-radius: var(--border-radius-lg);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+}
+
+.chat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  opacity: 0.4;
+  animation: chat-dot 1.2s infinite ease-in-out;
+}
+
+.chat-dot:nth-child(3) { animation-delay: 0.2s; }
+.chat-dot:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes chat-dot {
+  0%, 80%, 100% { opacity: 0.4; }
+  40% { opacity: 1; }
+}
+
+.chat-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--color-border);
+}
+
+.chat-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-text-bright);
+  background: var(--color-bg-dark);
+  border: 1px solid var(--color-border-hover);
+  border-radius: 30px;
+}
+
+.chat-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 40rem) {
+  .fact-value {
+    font-size: 24px;
+  }
+
+  .fact-label {
+    font-size: 14px;
+  }
+
+  .faq-q {
+    font-size: 17px;
+  }
+
+  .faq-btn {
+    padding: 18px 52px 18px 20px;
+  }
+
+  .faq-a {
+    padding: 0 20px 20px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .facts-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .facts-grid .fact-tile:last-child {
+    grid-column: auto;
+  }
+
+  .dovidnyk-columns {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .back-to-top,
+  .chat-toggle {
+    right: 24px;
+    bottom: 24px;
+  }
+
+  .has-chat .back-to-top {
+    bottom: 84px;
+  }
+
+  .chat-panel {
+    right: 24px;
+    bottom: 84px;
+  }
+}
+
+/* Друк: кнопка "Роздрукувати чек-лист" друкує лише перелік документів */
+@media print {
+  .no-print,
+  .back-to-top,
+  .chat {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  .print-inst {
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .print-dept {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .print-doc-title {
+    font-style: italic;
+  }
+
+  .print-date {
+    text-align: right;
+    font-size: 10pt;
+  }
+
+  .signature-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .print-note {
+    text-align: center;
+    font-style: italic;
+    font-size: 9pt;
+  }
+
+  .print-checklist main > :not(.dovidnyk-columns),
+  .print-checklist .dovidnyk-columns > :not(#checklist),
+  .print-checklist #checklist-title {
+    display: none !important;
+  }
+
+  .print-checklist .dovidnyk-columns {
+    display: block;
+  }
+
+  .checklist-item,
+  .checklist-item input:checked + span {
+    color: #000;
+    text-decoration: none;
+  }
+
+  .checklist-item {
+    break-inside: avoid;
+  }
+
+  .checklist strong {
+    color: #000;
+  }
+}
+
 /* ===== Контакти ===== */
 .contacts {
   margin: 0;

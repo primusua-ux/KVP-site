@@ -1,0 +1,23 @@
+# Мінімальна конфігурація для розгортання чату через wrangler (необов'язково:
+# Worker можна створити і просто вставивши код у панелі Cloudflare, див. README.md).
+# Ключ GEMINI_API_KEY сюди НЕ записувати: він додається як секрет командою
+#   npx wrangler secret put GEMINI_API_KEY
+
+name = "kvp-chat"
+main = "chat-worker.js"
+compatibility_date = "2025-01-01"
+
+# Необов'язково: дозволені сайти (через кому). Без цього рядка діють
+# https://kvp.org.ua і https://www.kvp.org.ua
+# [vars]
+# ALLOWED_ORIGINS = "https://kvp.org.ua,https://www.kvp.org.ua"
+
+# Необов'язково: точніший ліміт частоти запитів (15 за хвилину з однієї IP-адреси)
+# через Cloudflare Rate Limiting. Щоб увімкнути, приберіть знаки # у 5 рядках нижче.
+# Без цього працює простий ліміт у пам'яті (див. коментар у chat-worker.js).
+# [[ratelimits]]
+# name = "CHAT_RATE_LIMITER"
+# namespace_id = "1001"
+#   [ratelimits.simple]
+#   limit = 15
+#   period = 60
