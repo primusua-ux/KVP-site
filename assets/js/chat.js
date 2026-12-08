@@ -1,4 +1,4 @@
-// Адреса чат-помічника (Cloudflare Worker), див. worker/README.md. Поки порожньо, чат на сторінці не показується.
+// Адреса чат-помічника (Cloudflare Worker), див. worker/README.md. Чат працює: адреса задана нижче (якщо рядок зробити порожнім, чат на сторінці не показується).
 const CHAT_API_URL = "https://kvp-chat.primus-ua.workers.dev/";
 
 /*
