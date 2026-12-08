@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Тимчасова іконка-заглушка. Замініть на офіційну емблему, коли буде дозвіл на її використання. -->
-  <path d="M32 3 L57 12 V30 C57 45 46 56 32 61 C18 56 7 45 7 30 V12 Z" fill="#14213d" stroke="#b8a77a" stroke-width="3"/>
-  <text x="32" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#d9cca6" text-anchor="middle">КВП</text>
-</svg>
