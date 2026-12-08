@@ -959,6 +959,15 @@ code {
   border-bottom: 1px solid var(--color-border);
 }
 
+/* Дрібна примітка під текстом (наприклад, у таблиці ВОС) */
+.note-small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
 .faq-vos-table th {
   color: var(--color-gold);
   font-size: 13px;
