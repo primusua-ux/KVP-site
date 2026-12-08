@@ -1,5 +1,5 @@
 // Адреса чат-помічника (Cloudflare Worker), див. worker/README.md. Поки порожньо, чат на сторінці не показується.
-const CHAT_API_URL = "";
+const CHAT_API_URL = "https://kvp-chat.primus-ua.workers.dev/";
 
 /*
   Чат-помічник "Асистент вступника" на сторінці vstup/dovidnyk.html.
