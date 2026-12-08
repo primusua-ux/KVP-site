@@ -372,7 +372,7 @@ a:hover {
   color: var(--color-text-bright);
 }
 
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current] {
   color: var(--color-gold-light);
   background: rgba(197, 160, 40, 0.1);
   box-shadow: inset 3px 0 0 var(--color-gold);
@@ -512,13 +512,15 @@ button.button {
 }
 
 /* Заголовок розділу із золотою рискою під ним */
-.section > h2 {
+.section > h2,
+.block > h2 {
   position: relative;
   padding-bottom: 12px;
   margin-bottom: 16px;
 }
 
-.section > h2::after {
+.section > h2::after,
+.block > h2::after {
   content: "";
   position: absolute;
   left: 0;
@@ -547,61 +549,194 @@ button.button {
   margin-bottom: 16px;
 }
 
-/* ===== Спливаюче вікно "Цей розділ сайту в розробці" ===== */
-.wip-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
+/* ===== Розділ вступу (папка vstup/) ===== */
+
+/* Стрічка навігації розділом: посилання-"таблетки", на телефоні переносяться в кілька рядків */
+.section-nav {
+  margin-bottom: 24px;
+}
+
+.section-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+  color: var(--color-text-regular);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+.section-nav a:hover {
+  border-color: var(--color-border-hover);
+  background: var(--color-bg-card-hover);
+  color: var(--color-text-bright);
+}
+
+.section-nav a[aria-current="page"] {
+  border-color: var(--color-gold);
+  background: rgba(197, 160, 40, 0.1);
+  color: var(--color-gold-light);
+  font-weight: 600;
+}
+
+/* Позначка-плашка */
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 30px;
+  border: 1px solid var(--color-gold);
+  background: rgba(197, 160, 40, 0.1);
+  color: var(--color-gold-light);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Рядок-акцент */
+.accent-line {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-gold-light);
+  margin: 24px 0;
+}
+
+/* Блок без власного фону: заголовок і сітка карток під ним */
+.block {
+  margin-bottom: 24px;
+}
+
+/* Сітка карток: на телефоні одна колонка, ширше - дві або чотири */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: block;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: 20px;
+  color: var(--color-text-regular);
+  transition: var(--transition-smooth);
+}
+
+.tile > :last-child {
+  margin-bottom: 0;
+}
+
+.tile h3 {
+  margin-bottom: 8px;
+}
+
+/* Картка-посилання: клікабельна повністю, однакова висота в ряду */
+a.tile {
+  height: 100%;
+  text-decoration: none;
+  box-shadow: var(--shadow-premium);
+}
+
+a.tile:hover {
+  background: var(--color-bg-card-hover);
+  border-color: var(--color-border-hover);
+  color: var(--color-text-regular);
+  transform: translateY(-2px);
+}
+
+a.tile:hover h3 {
+  color: var(--color-gold-light);
+}
+
+/* Номер кроку в кружечку */
+.step-num {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  background: rgba(9, 10, 10, 0.8);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold);
+  background: rgba(197, 160, 40, 0.1);
+  color: var(--color-gold-light);
+  font-weight: 700;
 }
 
-.wip-overlay[hidden] {
-  display: none;
+/* Приглушений підпис у картці (тривалість кроку тощо) */
+.meta {
+  font-size: 14px;
+  color: var(--color-gold-light);
+  font-weight: 500;
 }
 
-.wip-dialog {
-  width: 100%;
-  max-width: 420px;
-  background: var(--color-bg-light);
-  border: 1px solid var(--color-border-hover);
-  border-top: 3px solid var(--color-gold);
-  border-radius: var(--border-radius-lg);
-  box-shadow: var(--shadow-premium);
-  padding: 28px 24px;
-  text-align: center;
-}
-
-.wip-title {
-  font-size: 20px;
-  margin-bottom: 20px;
-}
-
-body.wip-open {
-  overflow: hidden;
-}
-
-/* ===== Новини ===== */
-.news-item {
-  padding: 16px 0;
-  border-top: 1px solid var(--color-border);
-}
-
-.news-item:last-child {
-  padding-bottom: 0;
-}
-
-.news-date {
-  font-size: 13px;
+.muted {
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 15px;
+}
+
+/* Велике число в картці */
+.stat-num {
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-gold);
   margin-bottom: 6px;
+}
+
+/* Велика кнопка */
+.button-lg {
+  font-size: 16px;
+  padding: 14px 32px;
+  min-height: 52px;
+}
+
+/* Ряд кнопок */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Приклад назви файлу (моноширинний системний шрифт) */
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  color: var(--color-gold-light);
+  overflow-wrap: anywhere;
+}
+
+/* Списки всередині розділів */
+.section ol,
+.section ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.section li {
+  margin-bottom: 8px;
+}
+
+.section li::marker {
+  color: var(--color-gold);
 }
 
 /* ===== Контакти ===== */
@@ -726,6 +861,11 @@ body.wip-open {
     padding: 24px;
   }
 
+  .grid-2,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .footer-inner {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -785,8 +925,12 @@ body.wip-open {
     font-size: 15px;
   }
 
-  .site-nav a[aria-current="page"] {
+  .site-nav a[aria-current] {
     box-shadow: inset 0 0 0 1px var(--color-border-hover);
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -799,7 +943,8 @@ body.wip-open {
     animation: none !important;
   }
 
-  .button:hover {
+  .button:hover,
+  a.tile:hover {
     transform: none;
   }
 }
