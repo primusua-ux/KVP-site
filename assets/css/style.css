@@ -659,6 +659,13 @@ a:hover {
   margin-bottom: 6px;
 }
 
+/* Телефон і WhatsApp у підвалі підкреслені, щоб було видно, що їх можна натиснути */
+.site-footer p a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-hover);
+  text-underline-offset: 3px;
+}
+
 .footer-inner {
   display: grid;
   grid-template-columns: 1fr;
