@@ -19,7 +19,7 @@ const CHAT_API_URL = "https://kvp-chat.primus-ua.workers.dev/";
   var MAX_HISTORY = 6;        // скільки останніх реплік надсилати
   var REQUEST_TIMEOUT = 25000;
 
-  var GREETING = "Привіт! Я - Асистент вступника ЖВІ. Запитуйте мене про правила прийому, ВЛК, документи або терміни. Чим можу допомогти?";
+  var GREETING = "Привіт! Я - AI помічник вступників ЖВІ. Запитуйте мене про правила прийому, ВЛК, документи або терміни. Чим можу допомогти?";
   var ERROR_TEXT = "Вибачте, не вдалося отримати відповідь. Спробуйте пізніше або зверніться до відбіркової комісії: телефон і WhatsApp 067 280 79 40 (контакти внизу сторінки).";
   var BUSY_TEXT = "Забагато запитань за короткий час. Зачекайте хвилину і спробуйте знову.";
 
@@ -46,7 +46,7 @@ const CHAT_API_URL = "https://kvp-chat.primus-ua.workers.dev/";
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-controls", "chat-panel");
     toggle.innerHTML = ICON_CHAT;
-    toggle.appendChild(el("span", "", "Запитати помічника"));
+    toggle.appendChild(el("span", "", "AI помічник"));
 
     var panel = el("div", "chat-panel");
     panel.id = "chat-panel";
@@ -56,7 +56,7 @@ const CHAT_API_URL = "https://kvp-chat.primus-ua.workers.dev/";
     panel.hidden = true;
 
     var head = el("div", "chat-head");
-    var title = el("h2", "chat-title", "Асистент вступника");
+    var title = el("h2", "chat-title", "AI помічник");
     title.id = "chat-title";
     var close = el("button", "chat-icon-btn");
     close.type = "button";
