@@ -1,28 +1,84 @@
 /*
   Спільний файл стилів сайту кафедри військової підготовки.
+
+  Дизайн узгоджено з сайтом "Довідник вступника"
+  (https://primusua-ux.github.io/kvp-zvi-faq/, файл styles.css):
+  темна тема, золоті та оливкові акценти, шрифт UAF Sans.
+
   Верстка "спершу під телефон": базові правила для вузьких екранів,
   а правила для ширших екранів - у блоках @media нижче.
 */
 
-/* ===== Кольори та базові змінні ===== */
-:root {
-  --navy-900: #0f1a2e;   /* найтемніший синій */
-  --navy-800: #14213d;   /* основний темно-синій */
-  --navy-700: #1f3157;
-  --sand-500: #b8a77a;   /* хакі */
-  --sand-300: #d9cca6;   /* пісочний */
-  --sand-100: #f4efe1;   /* світлий пісочний фон */
-  --white: #ffffff;
-  --text: #1a1a1a;
-  --text-muted: #44474d;
-  --border: #d6cfbb;
-  --focus: #e0a800;
-  --placeholder-bg: #fff3c4;
-  --placeholder-border: #b07d00;
+/* ===== Шрифт UAF Sans (файли в папці assets/fonts/) ===== */
+@font-face {
+  font-family: "UAF Sans";
+  src: local("UAF Sans"), local("UAFSans"),
+       url("../fonts/UAFSans-Regular.woff2") format("woff2"),
+       url("../fonts/UAFSans-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
-  --radius: 6px;
-  --max-width: 72rem;
-  --font: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+@font-face {
+  font-family: "UAF Sans";
+  src: local("UAF Sans Medium"), local("UAFSans-Medium"),
+       url("../fonts/UAFSans-Medium.woff2") format("woff2"),
+       url("../fonts/UAFSans-Medium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UAF Sans";
+  src: local("UAF Sans SemiBold"), local("UAFSans-SemiBold"),
+       url("../fonts/UAFSans-SemiBold.woff2") format("woff2"),
+       url("../fonts/UAFSans-SemiBold.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UAF Sans";
+  src: local("UAF Sans Bold"), local("UAFSans-Bold"),
+       url("../fonts/UAFSans-Bold.woff2") format("woff2"),
+       url("../fonts/UAFSans-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== Кольори та базові змінні (як у довіднику вступника) ===== */
+:root {
+  --color-bg-dark: #0f1110;                      /* фон сторінки */
+  --color-bg-light: #171a18;                     /* додатковий фон */
+  --color-bg-footer: #090a0a;                    /* фон підвалу */
+  --color-bg-card: rgba(22, 26, 24, 0.65);       /* картки */
+  --color-bg-card-hover: rgba(28, 33, 30, 0.85); /* картка при наведенні */
+  --color-border: rgba(212, 175, 55, 0.15);      /* рамки карток */
+  --color-border-hover: rgba(212, 175, 55, 0.4); /* рамка при наведенні */
+
+  --color-gold: #c5a028;
+  --color-gold-light: #ebd694;
+  --color-gold-glow: rgba(197, 160, 40, 0.2);
+  --color-olive-dark: #2c3a28;
+  --color-olive-medium: #3b4d35;
+  --color-olive-light: #526b4a;
+  --color-olive-accent: #a7cda0;
+
+  --color-text-bright: #f3f5f4;   /* заголовки, важливий текст */
+  --color-text-regular: #cbd3ce;  /* звичайний текст */
+  --color-text-muted: #8c9790;    /* приглушений текст */
+
+  --font-primary: "UAF Sans", "Outfit", sans-serif;
+
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+  --border-radius-lg: 16px;
+  --border-radius-md: 8px;
+  --max-width: 1200px;
 }
 
 /* ===== Скидання та основа ===== */
@@ -34,24 +90,53 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
-  font-family: var(--font);
-  font-size: 1.0625rem;
+  font-family: var(--font-primary);
+  font-size: 16px;
   line-height: 1.6;
-  color: var(--text);
-  background: var(--sand-100);
+  color: var(--color-text-regular);
+  background-color: var(--color-bg-dark);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Ледь помітна сітка та оливкове світіння на фоні (як у довіднику) */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+}
+
+body::before {
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(82, 107, 74, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(82, 107, 74, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: -2;
+}
+
+body::after {
+  top: -20%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(44, 58, 40, 0.3) 0%, rgba(15, 17, 16, 0) 70%);
+  z-index: -1;
 }
 
 main {
   flex: 1;
-  padding-top: 1.5rem;
-  padding-bottom: 2.5rem;
+  padding-top: 32px;
+  padding-bottom: 48px;
 }
 
 img {
@@ -62,41 +147,43 @@ img {
 h1,
 h2,
 h3 {
-  color: var(--navy-800);
+  font-family: var(--font-primary);
+  font-weight: 700;
+  color: var(--color-text-bright);
   line-height: 1.25;
-  margin: 0 0 0.75rem;
+  margin: 0 0 12px;
 }
 
-h1 { font-size: 1.75rem; }
-h2 { font-size: 1.35rem; }
-h3 { font-size: 1.1rem; }
+h1 { font-size: 28px; }
+h2 { font-size: 22px; }
+h3 { font-size: 17px; font-weight: 600; }
 
 p {
-  margin: 0 0 1rem;
+  margin: 0 0 16px;
 }
 
 a {
-  color: var(--navy-700);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  color: var(--color-gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 a:hover {
-  color: var(--navy-900);
-  text-decoration-thickness: 2px;
+  color: var(--color-text-bright);
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 3px;
 }
 
 .container {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 /* Посилання "Перейти до змісту" для клавіатури та екранних читалок */
@@ -104,32 +191,40 @@ a:hover {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--white);
-  color: var(--navy-800);
-  padding: 0.5rem 1rem;
-  z-index: 100;
+  background: var(--color-gold);
+  color: #121413;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--border-radius-md);
+  z-index: 200;
 }
 
 .skip-link:focus {
-  left: 0.5rem;
-  top: 0.5rem;
+  left: 8px;
+  top: 8px;
 }
 
-/* ===== Заглушки [ТУТ БУДЕ ...] - добре видно, щоб не забути замінити ===== */
+/* ===== Заглушки [ТУТ БУДЕ ...] - добре видно на темному фоні ===== */
 .placeholder {
-  background: var(--placeholder-bg);
-  border: 1px dashed var(--placeholder-border);
-  border-radius: 3px;
-  padding: 0 0.25rem;
-  color: #5a3d00;
+  background: rgba(197, 160, 40, 0.14);
+  border: 1px dashed var(--color-gold);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--color-gold-light);
   font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-/* ===== Шапка ===== */
+/* ===== Шапка (закріплена вгорі) ===== */
 .site-header {
-  background: var(--navy-800);
-  color: var(--white);
-  border-bottom: 4px solid var(--sand-500);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, rgba(15, 17, 16, 0.97) 0%, rgba(15, 17, 16, 0.88) 100%);
+  border-bottom: 1px solid var(--color-border);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .header-inner {
@@ -137,27 +232,35 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  gap: 8px 12px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  color: var(--white);
+  gap: 10px;
+  color: var(--color-text-bright);
   text-decoration: none;
   min-width: 0;
   flex: 1;
 }
 
 .brand:hover {
-  color: var(--white);
+  color: var(--color-text-bright);
 }
 
 .brand-logo {
   flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(0 0 8px var(--color-gold-glow));
+  transition: var(--transition-smooth);
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.05);
 }
 
 .brand-text {
@@ -166,32 +269,61 @@ a:hover {
   min-width: 0;
 }
 
-.brand-title {
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1.25;
+.brand-subtitle {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  line-height: 1.35;
 }
 
-.brand-subtitle {
-  font-size: 0.8rem;
-  line-height: 1.3;
-  color: var(--sand-300);
+.brand-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text-bright);
+  letter-spacing: 0.02em;
+}
+
+.brand-program {
+  font-size: 12px;
+  color: var(--color-gold-light);
+  letter-spacing: 0.05em;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* На телефоні в шапці лише емблема та назва кафедри (як у довіднику) */
+.brand-subtitle,
+.brand-program {
+  display: none;
 }
 
 /* Кнопка меню (видно лише на телефоні) */
 .menu-toggle {
   display: none;
   align-items: center;
-  gap: 0.5rem;
-  background: transparent;
-  color: var(--white);
-  border: 2px solid var(--sand-300);
-  border-radius: var(--radius);
-  padding: 0.5rem 0.75rem;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--color-olive-dark) 0%, var(--color-olive-medium) 100%);
+  color: var(--color-gold-light);
+  border: 1px solid var(--color-gold);
+  border-radius: 40px;
+  padding: 8px 16px;
   font: inherit;
+  font-size: 14px;
   font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
   min-height: 44px;
+  box-shadow: 0 0 10px var(--color-gold-glow);
+  transition: var(--transition-smooth);
+}
+
+.menu-toggle:hover {
+  border-color: var(--color-gold-light);
+  background: linear-gradient(135deg, var(--color-olive-medium) 0%, var(--color-olive-light) 100%);
 }
 
 .menu-toggle-icon,
@@ -222,26 +354,28 @@ a:hover {
 .site-nav ul {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 4px 0;
 }
 
 .site-nav a {
   display: block;
-  color: var(--white);
+  color: var(--color-text-regular);
   text-decoration: none;
-  padding: 0.75rem 0.5rem;
-  border-top: 1px solid var(--navy-700);
-  font-weight: 600;
+  padding: 12px;
+  border-radius: var(--border-radius-md);
+  font-weight: 500;
+  transition: var(--transition-smooth);
 }
 
 .site-nav a:hover {
-  background: var(--navy-700);
-  color: var(--white);
+  background: rgba(82, 107, 74, 0.2);
+  color: var(--color-text-bright);
 }
 
 .site-nav a[aria-current="page"] {
-  color: var(--sand-300);
-  box-shadow: inset 4px 0 0 var(--sand-500);
+  color: var(--color-gold-light);
+  background: rgba(197, 160, 40, 0.1);
+  box-shadow: inset 3px 0 0 var(--color-gold);
 }
 
 /*
@@ -258,119 +392,214 @@ a:hover {
 
 .js .site-nav.is-open {
   display: block;
+  border-top: 1px solid var(--color-border);
 }
 
 /* ===== Головний блок на головній сторінці ===== */
 .hero {
-  background: var(--white);
-  border-left: 6px solid var(--sand-500);
-  border-radius: var(--radius);
-  padding: 1.5rem 1.25rem;
-  margin-bottom: 1.5rem;
+  text-align: center;
+  padding: 28px 0 20px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: 32px;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .lead {
-  font-size: 1.15rem;
-  color: var(--text-muted);
+  font-size: 16px;
+  color: var(--color-text-muted);
+}
+
+.hero .lead {
+  max-width: 750px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 0;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0 0;
 }
 
-/* ===== Кнопки ===== */
+/* ===== Кнопки (у формі "пігулки", як у довіднику) ===== */
 .button {
-  display: inline-block;
-  background: var(--navy-800);
-  color: var(--white);
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-primary);
+  font-size: 14px;
   font-weight: 600;
-  padding: 0.7rem 1.25rem;
-  border-radius: var(--radius);
-  border: 2px solid var(--navy-800);
+  padding: 12px 24px;
   min-height: 44px;
+  border-radius: 30px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--color-gold) 0%, #a8841a 100%);
+  color: #121413;
+  box-shadow: 0 4px 15px rgba(197, 160, 40, 0.25);
+  transition: var(--transition-smooth);
 }
 
 .button:hover {
-  background: var(--navy-900);
-  color: var(--white);
+  color: #121413;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(197, 160, 40, 0.4);
+  background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 100%);
 }
 
 .button-secondary {
-  background: transparent;
-  color: var(--navy-800);
+  background: var(--color-olive-medium);
+  border-color: var(--color-border);
+  color: var(--color-text-bright);
+  box-shadow: none;
 }
 
 .button-secondary:hover {
-  background: var(--sand-300);
-  color: var(--navy-900);
+  background: var(--color-olive-light);
+  border-color: var(--color-border-hover);
+  color: var(--color-text-bright);
+  box-shadow: none;
 }
 
-/* ===== Розділи сторінок ===== */
+/* ===== Заголовок сторінки та розділи-картки ===== */
 .page-head {
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid var(--sand-500);
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .section {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-bottom: 1rem;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: var(--transition-smooth);
+}
+
+.section:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Заголовок розділу із золотою рискою під ним */
+.section > h2 {
+  position: relative;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.section > h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 2px;
+  background: var(--color-gold);
 }
 
 .section > :last-child {
   margin-bottom: 0;
 }
 
+.section strong {
+  color: var(--color-gold-light);
+}
+
+/* Важливе повідомлення (золота смуга ліворуч) */
 .notice {
-  background: var(--sand-300);
-  border-left: 5px solid var(--navy-800);
-  border-radius: var(--radius);
-  padding: 0.75rem 1rem;
+  font-size: 15px;
+  color: var(--color-text-regular);
+  background: rgba(212, 175, 55, 0.05);
+  border-left: 3px solid var(--color-gold);
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+  padding: 12px 16px;
+  margin-bottom: 16px;
 }
 
 /* ===== Картки швидких посилань ===== */
 .cards {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.75rem;
+  gap: 16px;
 }
 
 .card {
+  position: relative;
   display: block;
-  background: var(--sand-100);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--navy-800);
-  border-radius: var(--radius);
-  padding: 1rem;
-  color: var(--text);
+  overflow: hidden;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: 24px 20px;
+  color: var(--color-text-regular);
   text-decoration: none;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: var(--transition-smooth);
+}
+
+/* Золотий відблиск угорі картки при наведенні */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  transform: translateX(-100%);
+  transition: var(--transition-smooth);
 }
 
 .card:hover {
-  border-top-color: var(--sand-500);
-  color: var(--text);
+  color: var(--color-text-regular);
+  background: var(--color-bg-card-hover);
+  border-color: var(--color-border-hover);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(82, 107, 74, 0.1);
+}
+
+.card:hover::before {
+  transform: translateX(100%);
+  transition: all 0.8s ease-in-out;
 }
 
 .card h3 {
-  margin-bottom: 0.25rem;
+  font-size: 16px;
+  margin-bottom: 6px;
 }
 
 .card p {
   margin: 0;
-  color: var(--text-muted);
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Усередині розділу картки трохи темніші, щоб не зливалися з фоном розділу */
+.section .card {
+  background: rgba(15, 17, 16, 0.6);
+}
+
+.section .card:hover {
+  background: var(--color-bg-card-hover);
 }
 
 /* ===== Новини ===== */
 .news-item {
-  padding: 1rem 0;
-  border-top: 1px solid var(--border);
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .news-item:last-child {
@@ -378,9 +607,11 @@ a:hover {
 }
 
 .news-date {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-bottom: 0.25rem;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
 }
 
 /* ===== Контакти ===== */
@@ -389,9 +620,12 @@ a:hover {
 }
 
 .contacts dt {
-  font-weight: 700;
-  color: var(--navy-800);
-  margin-top: 0.75rem;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 16px;
 }
 
 .contacts dt:first-child {
@@ -399,44 +633,44 @@ a:hover {
 }
 
 .contacts dd {
-  margin: 0;
+  margin: 2px 0 0;
+  color: var(--color-text-regular);
 }
 
 /* ===== Підвал ===== */
 .site-footer {
-  background: var(--navy-900);
-  color: var(--sand-100);
-  border-top: 4px solid var(--sand-500);
-  font-size: 0.95rem;
+  background: var(--color-bg-footer);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-regular);
+  font-size: 14px;
 }
 
 .site-footer a {
-  color: var(--sand-300);
+  color: var(--color-text-regular);
+  text-decoration: none;
 }
 
 .site-footer a:hover {
-  color: var(--white);
+  color: var(--color-gold);
+  text-decoration: underline;
 }
 
 .site-footer p {
-  margin-bottom: 0.4rem;
-}
-
-.site-footer .placeholder {
-  color: #5a3d00;
+  margin-bottom: 6px;
 }
 
 .footer-inner {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
-  padding-top: 2rem;
-  padding-bottom: 1.5rem;
+  gap: 24px;
+  padding-top: 40px;
+  padding-bottom: 24px;
 }
 
 .footer-title {
+  font-size: 16px;
   font-weight: 700;
-  color: var(--white);
+  color: var(--color-text-bright);
 }
 
 .footer-links {
@@ -446,19 +680,47 @@ a:hover {
 }
 
 .footer-links li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 6px;
 }
 
 .footer-bottom {
-  border-top: 1px solid var(--navy-700);
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  font-size: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 20px;
+  padding-bottom: 24px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.footer-bottom p {
+  margin: 0;
 }
 
 /* ===== Планшети ===== */
 @media (min-width: 40rem) {
-  h1 { font-size: 2rem; }
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  h1 { font-size: 32px; }
+  h2 { font-size: 26px; }
+
+  .hero {
+    padding: 52px 0 24px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .lead,
+  .hero .lead {
+    font-size: 18px;
+  }
+
+  .section {
+    padding: 24px;
+  }
 
   .cards {
     grid-template-columns: repeat(2, 1fr);
@@ -468,8 +730,26 @@ a:hover {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .hero {
-    padding: 2rem;
+  .header-inner {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .brand {
+    gap: 16px;
+  }
+
+  .brand-logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .brand-subtitle {
+    display: block;
+  }
+
+  .brand-title {
+    font-size: 20px;
   }
 }
 
@@ -481,35 +761,32 @@ a:hover {
   }
 
   .site-nav,
-  .js .site-nav {
+  .js .site-nav,
+  .js .site-nav.is-open {
     display: block;
-    width: auto;
+    width: 100%;
+    border-top: 1px solid var(--color-border);
   }
 
-  .header-inner {
-    flex-wrap: nowrap;
+  .brand-program {
+    display: block;
   }
 
   .site-nav ul {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.25rem;
+    gap: 4px;
+    padding: 8px 0 0;
   }
 
   .site-nav a {
-    border-top: 0;
-    border-radius: var(--radius);
-    padding: 0.5rem 0.6rem;
-    font-size: 0.95rem;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 15px;
   }
 
   .site-nav a[aria-current="page"] {
-    box-shadow: inset 0 -3px 0 var(--sand-500);
-  }
-
-  .brand-title {
-    font-size: 1.1rem;
+    box-shadow: inset 0 0 0 1px var(--color-border-hover);
   }
 
   .cards {
@@ -519,13 +796,20 @@ a:hover {
 
 /* ===== Повага до налаштування "менше руху" ===== */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
   }
+
+  .card:hover,
+  .button:hover {
+    transform: none;
+  }
 }
 
-/* ===== Друк ===== */
+/* ===== Друк: світлий фон і чорний текст ===== */
 @media print {
   .site-header,
   .site-footer,
@@ -535,10 +819,30 @@ a:hover {
 
   body {
     background: #fff;
+    color: #000;
+  }
+
+  body::before,
+  body::after {
+    display: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: #000;
+    text-shadow: none;
   }
 
   .section {
     border: 0;
     padding: 0;
+    background: none;
+  }
+
+  .placeholder {
+    color: #000;
+    border-color: #000;
+    background: none;
   }
 }
