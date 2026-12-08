@@ -547,75 +547,6 @@ button.button {
   margin-bottom: 16px;
 }
 
-/* ===== Картки швидких посилань ===== */
-.cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
-
-.card {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius-lg);
-  padding: 24px 20px;
-  color: var(--color-text-regular);
-  text-decoration: none;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  transition: var(--transition-smooth);
-}
-
-/* Золотий відблиск угорі картки при наведенні */
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-  transform: translateX(-100%);
-  transition: var(--transition-smooth);
-}
-
-.card:hover {
-  color: var(--color-text-regular);
-  background: var(--color-bg-card-hover);
-  border-color: var(--color-border-hover);
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(82, 107, 74, 0.1);
-}
-
-.card:hover::before {
-  transform: translateX(100%);
-  transition: all 0.8s ease-in-out;
-}
-
-.card h3 {
-  font-size: 16px;
-  margin-bottom: 6px;
-}
-
-.card p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--color-text-muted);
-  line-height: 1.5;
-}
-
-/* Усередині розділу картки трохи темніші, щоб не зливалися з фоном розділу */
-.section .card {
-  background: rgba(15, 17, 16, 0.6);
-}
-
-.section .card:hover {
-  background: var(--color-bg-card-hover);
-}
-
 /* ===== Спливаюче вікно "Цей розділ сайту в розробці" ===== */
 .wip-overlay {
   position: fixed;
@@ -795,10 +726,6 @@ body.wip-open {
     padding: 24px;
   }
 
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .footer-inner {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -861,10 +788,6 @@ body.wip-open {
   .site-nav a[aria-current="page"] {
     box-shadow: inset 0 0 0 1px var(--color-border-hover);
   }
-
-  .cards {
-    grid-template-columns: repeat(5, 1fr);
-  }
 }
 
 /* ===== Повага до налаштування "менше руху" ===== */
@@ -876,7 +799,6 @@ body.wip-open {
     animation: none !important;
   }
 
-  .card:hover,
   .button:hover {
     transform: none;
   }
