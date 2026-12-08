@@ -419,6 +419,17 @@ a:hover {
   margin-right: auto;
 }
 
+/* Вступний текст про кафедру: довгий, тому вужчий рядок і більший інтерліньяж */
+.hero-intro {
+  max-width: 68ch;
+  margin: 20px auto 0;
+  color: var(--color-text-regular);
+  line-height: 1.7;
+  text-align: left;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -452,6 +463,15 @@ a:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(197, 160, 40, 0.4);
   background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 100%);
+}
+
+button.button {
+  cursor: pointer;
+}
+
+/* Кнопка без дії (посилання ще не вказано) */
+.button[aria-disabled="true"] {
+  cursor: default;
 }
 
 .button-secondary {
@@ -596,6 +616,45 @@ a:hover {
   background: var(--color-bg-card-hover);
 }
 
+/* ===== Спливаюче вікно "Цей розділ сайту в розробці" ===== */
+.wip-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(9, 10, 10, 0.8);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.wip-overlay[hidden] {
+  display: none;
+}
+
+.wip-dialog {
+  width: 100%;
+  max-width: 420px;
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border-hover);
+  border-top: 3px solid var(--color-gold);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-premium);
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.wip-title {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+body.wip-open {
+  overflow: hidden;
+}
+
 /* ===== Новини ===== */
 .news-item {
   padding: 16px 0;
@@ -720,6 +779,13 @@ a:hover {
     font-size: 42px;
   }
 
+  .hero-intro {
+    text-align: center;
+    font-size: 17px;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
+
   .lead,
   .hero .lead {
     font-size: 18px;
@@ -797,7 +863,7 @@ a:hover {
   }
 
   .cards {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
   }
 }
 
