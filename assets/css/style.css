@@ -1488,6 +1488,10 @@ mark.faq-mark {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .tile-wide {
+    grid-column: 1 / -1;
+  }
+
   .footer-inner {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1553,6 +1557,15 @@ mark.faq-mark {
 
   .grid-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Графік навчального процесу: три етапи в один ряд */
+  #timeline-section .grid-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #timeline-section .tile-wide {
+    grid-column: auto;
   }
 }
 
